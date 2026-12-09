@@ -1,4 +1,11 @@
 from data.importer import load_csv
+from data.preprocessor import (
+    detect_missing_values,
+    remove_missing_values,
+    fill_missing_values,
+    fill_missing_with_constant
+)
+
 
 def main():
     print("=== SISTEMA DE PREVISIÓN DE DEMANDA ===")
@@ -6,20 +13,160 @@ def main():
     file_path = input("\nIntroduce la ruta del archivo CSV: ")
 
     try:
+        #===================Bloque de Importacion y Previsualización de Datos===================
+
         df = load_csv(file_path)
 
         print("\nArchivo importado correctamente.")
-        print("\nPrimeras filas del dataset:")
-        print(df.head())
+        print("\n=== PREVISUALIZACIÓN DE LOS DATOS ===")
+
+        print("\nPrimeras 10 filas:")
+        print(df.head(10).to_string(index=False))
+
+        print("\n=== INFORMACIÓN DEL DATASET ===")
+
+        print(f"Total de registros: {len(df)}")
+        print(f"Total de columnas: {len(df.columns)}")
+
+        print("\nColumnas y tipos de datos:")
+        print(df.dtypes)
+
+
+        #======================Bloque de Deteccion de Valores Inexistentes======================
+
+        print("\n=== DETECCIÓN DE VALORES INEXISTENTES ===")
+
+        missing_values = detect_missing_values(df)
+
+        print("\nValores inexistentes por columna:")
+        print(missing_values)
+
+        total_missing = missing_values.sum()
+
+        print(f"\nTotal de valores inexistentes: {total_missing}")
+
+        if total_missing == 0:
+            print("El dataset no contiene valores inexistentes.")
+        else:
+            print("El dataset necesita preprocesamiento.")
+
+        #========LLamada a la Interfaz de Preprocesado de Datos y Posterior Visualización de los Datos============
+
+        df = manage_missing_values(df)
+
+        print("\n=== PREVISUALIZACIÓN DESPUÉS DEL PREPROCESAMIENTO ===")
+
+        print("\nPrimeras 10 filas:")
+        print(df.head(10).to_string(index=False))
 
         print("\nInformación del dataset:")
-        print(f"Filas: {len(df)}")
-        print(f"Columnas: {len(df.columns)}")
-        print(f"Nombres de columnas: {list(df.columns)}")
+        print(f"Total de registros: {len(df)}")
+        print(f"Total de columnas: {len(df.columns)}")
+
+        print("\nValores inexistentes restantes:")
+        print(detect_missing_values(df))
+
+        print(f"\nTotal de valores inexistentes: {detect_missing_values(df).sum()}")
+
+
+
+    #=========================Manejo de Excepciones======================================
 
     except (FileNotFoundError, ValueError) as error:
         print(f"\nError durante la importación: {error}")
 
+
+
+
+
+#=============Función para la Interfaz del Preprocesado de Datos=====================
+def manage_missing_values(df):
+    """
+    Muestra un menú para elegir cómo tratar los valores inexistentes.
+    """
+
+    while True:
+        missing_values = detect_missing_values(df)
+        total_missing = missing_values.get("Real", 0)
+
+        print("\n=== PREPROCESAMIENTO DE DATOS ===")
+        print(f"Valores inexistentes: {total_missing}")
+
+        if total_missing == 0:
+            print("No hay valores inexistentes que tratar.")
+            return df
+
+        print("\nSelecciona un método de tratamiento:")
+        print("1. Eliminar filas con valores inexistentes")
+        print("2. Rellenar utilizando la media")
+        print("3. Rellenar utilizando la mediana")
+        print("4. Rellenar utilizando una constante")
+
+        option = input("\nSelecciona una opción: ")
+
+        try:
+            if option == "1":
+                print("\nSe eliminarán las filas sin valor en Real.")
+                confirmation = input("¿Deseas continuar? (s/n): ")
+
+                if confirmation.lower() == "s":
+                    df = remove_missing_values(df)
+
+                else:
+                    print("Operación cancelada.")
+                    continue
+
+            elif option == "2" or option == "3":
+                window_size = int(input("Introduce el tamaño de la ventana: "))
+
+                if window_size <= 0:
+                    raise ValueError("El tamaño de la ventana debe ser positivo.")
+
+                method = "media" if option == "2" else "mediana"
+
+                confirmation = input(
+                    f"¿Confirmas el relleno mediante {method}? (s/n): "
+                )
+
+                if confirmation.lower() != "s":
+                    print("Operación cancelada.")
+                    continue
+
+                df = fill_missing_values(df, method, window_size)
+
+            elif option == "4":
+                constant = float(input("Introduce la constante: "))
+
+                confirmation = input(
+                    f"¿Confirmas el relleno con {constant}? (s/n): "
+                )
+
+                if confirmation.lower() != "s":
+                    print("Operación cancelada.")
+                    continue
+
+                df = fill_missing_with_constant(df, constant)
+
+            else:
+                print("Opción no válida. Inténtalo de nuevo.")
+                continue
+
+            print("\nTratamiento realizado correctamente.")
+
+        except ValueError as error:
+            print(f"\nNo se pudo completar el tratamiento: {error}")
+
+        retry = input(
+            "\n¿Quieres volver al menú de tratamiento? (s/n): "
+        )
+
+        if retry.lower() != "s":
+            if df["Real"].isna().any():
+                print("\nNo se puede continuar: todavía existen valores "
+                    "inexistentes en la columna Real.")
+                continue
+
+            return df
 
 if __name__ == "__main__":
     main()

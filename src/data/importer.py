@@ -94,14 +94,9 @@ def load_csv(file_path):
             "El archivo CSV debe contener una columna llamada 'Real'."
         )
 
-    # Comprobar que los valores de demanda real son numéricos
+   # Convertir los valores de demanda real a formato numérico
     df["Real"] = pd.to_numeric(df["Real"], errors="coerce")
-
-    if df["Real"].isna().any():
-        raise ValueError(
-            "La columna 'Real' contiene valores vacíos o no numéricos."
-        )
-
+    
     # Convertir la columna temporal, si existe
     if "Hora" in df.columns:
         df["Hora"] = pd.to_datetime(
