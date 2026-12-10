@@ -5,7 +5,8 @@ def predict_sma(
     train_df: pd.DataFrame,
     steps: int,
     window: int = 24
-) -> list"""
+) -> list[float]:
+    """
     Realiza una predicción multistep mediante
     Simple Moving Average (SMA) recursiva.
 
