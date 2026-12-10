@@ -81,31 +81,36 @@ def main():
 
         train_df, test_df = split_temporal_data(df, train_size, test_size)
 
-        print(f"\nFilas en train: {len(train_df)}")
-        print(f"Filas en test: {len(test_df)}")
- # =================== MODELO SMA ===================
+        print("\nSeparación realizada correctamente.")
 
         print(
-            "\n=== ENTRENANDO MODELO SMA ==="
+            f"Conjunto de entrenamiento: "
+            f"{len(train_df)} registros"
         )
+
+        print(
+            f"Conjunto de prueba: "
+            f"{len(test_df)} registros"
+        )
+ # =================== MODELO SMA ===================
+
+        print("\n=== ENTRENANDO MODELO SMA ===")
 
         pred_sma = predict_sma(
             train_df=train_df,
-            column="Real",
             steps=len(test_df),
             window=24
         )
 
         print(
-            f"Predicciones SMA generadas: "
-            f"{len(pred_sma)}"
+        f"Predicciones SMA generadas: "
+        f"{len(pred_sma)}"
         )
 
-        print(
-            "\nPrimeras predicciones SMA:"
-        )
+        print("\nPrimeras predicciones SMA:")
 
         print(pred_sma[:5])
+
 
         # =================== MODELO ARIMA ===================
 
