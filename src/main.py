@@ -1,4 +1,5 @@
 from data.importer import load_csv
+from data.splitter import split_temporal_data
 from data.preprocessor import (
     detect_missing_values,
     remove_missing_values,
@@ -67,6 +68,16 @@ def main():
         print(detect_missing_values(df))
 
         print(f"\nTotal de valores inexistentes: {detect_missing_values(df).sum()}")
+
+    #======================Bloque de Separación Temporal======================
+
+        train_size = int(input("\nIntroduce el número de filas para entrenar: "))
+        test_size = int(input("Introduce el número de filas para probar: "))
+
+        train_df, test_df = split_temporal_data(df, train_size, test_size)
+
+        print(f"\nFilas en train: {len(train_df)}")
+        print(f"Filas en test: {len(test_df)}")
 
 
 
