@@ -6,13 +6,14 @@ from data.preprocessor import (
     fill_missing_values,
     fill_missing_with_constant
 )
+
 from models.sma_model import predict_sma
-
-from models.arima_model import (
-    train_arima,
-    predict_arima
+from models.arima_model import train_arima, predict_arima
+from metrics.evaluation import (
+    calculate_mae,
+    calculate_rmse,
+    calculate_mape,
 )
-
 def main():
     print("=== SISTEMA DE PREVISIÓN DE DEMANDA ===")
 
@@ -145,6 +146,57 @@ def main():
         print(
             "\nModelos entrenados correctamente."
         )
+
+    print(
+            "\nPrimeras predicciones ARIMA:"
+        )
+
+        print(pred_arima[:5])
+
+        print(
+            "\nModelos entrenados correctamente."
+        )
+
+        # =================== EVALUACIÓN SMA ===================
+
+        y_test = test_df["Real"].reset_index(drop=True)
+
+        print("\n=== EVALUANDO MODELO SMA ===")
+        mae_sma = calculate_mae(y_test, pred_sma)
+        rmse_sma = calculate_rmse(y_test, pred_sma)
+        mape_sma = calculate_mape(y_test, pred_sma)
+
+        # =================== EVALUACIÓN ARIMA ===================
+
+        print("\n=== EVALUANDO MODELO ARIMA ===")
+        mae_arima = calculate_mae(y_test, pred_arima)
+        rmse_arima = calculate_rmse(y_test, pred_arima)
+        mape_arima = calculate_mape(y_test, pred_arima)
+
+        # =================== RESULTADOS ===================
+
+        print("\n=== RESULTADOS DE EVALUACIÓN ===")
+
+        print("\nMODELO SMA")
+        print(f"MAE  : {mae_sma:.4f}")
+        print(f"RMSE : {rmse_sma:.4f}")
+        print(f"MAPE : {mape_sma:.2f}%")
+
+        print("\nMODELO ARIMA")
+        print(f"MAE  : {mae_arima:.4f}")
+        print(f"RMSE : {rmse_arima:.4f}")
+        print(f"MAPE : {mape_arima:.2f}%")
+
+        # =================== COMPARACIÓN ===================
+
+        print("\n=== COMPARACIÓN DE MODELOS ===")
+
+        if rmse_arima < rmse_sma:
+            print("\nARIMA presenta el menor RMSE y obtiene el mejor rendimiento.")
+        elif rmse_sma < rmse_arima:
+            print("\nSMA presenta el menor RMSE y obtiene el mejor rendimiento.")
+        else:
+            print("\nAmbos modelos presentan el mismo RMSE.")
 
 
 
