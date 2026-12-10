@@ -6,7 +6,12 @@ from data.preprocessor import (
     fill_missing_values,
     fill_missing_with_constant
 )
+from models.sma_model import predict_sma
 
+from models.arima_model import (
+    train_arima,
+    predict_arima
+)
 
 def main():
     print("=== SISTEMA DE PREVISIÓN DE DEMANDA ===")
@@ -78,6 +83,63 @@ def main():
 
         print(f"\nFilas en train: {len(train_df)}")
         print(f"Filas en test: {len(test_df)}")
+ # =================== MODELO SMA ===================
+
+        print(
+            "\n=== ENTRENANDO MODELO SMA ==="
+        )
+
+        pred_sma = predict_sma(
+            train_df=train_df,
+            column="Real",
+            steps=len(test_df),
+            window=24
+        )
+
+        print(
+            f"Predicciones SMA generadas: "
+            f"{len(pred_sma)}"
+        )
+
+        print(
+            "\nPrimeras predicciones SMA:"
+        )
+
+        print(pred_sma[:5])
+
+        # =================== MODELO ARIMA ===================
+
+        print(
+            "\n=== ENTRENANDO MODELO ARIMA ==="
+        )
+
+        arima_model = train_arima(
+            train_df=train_df,
+            column="Real",
+            p=5,
+            d=1,
+            q=0
+        )
+
+        pred_arima = predict_arima(
+            fitted_model=arima_model,
+            steps=len(test_df)
+        )
+
+        print(
+            f"Predicciones ARIMA generadas: "
+            f"{len(pred_arima)}"
+        )
+
+        print(
+            "\nPrimeras predicciones ARIMA:"
+        )
+
+        print(pred_arima[:5])
+
+        print(
+            "\nModelos entrenados correctamente."
+        )
 
 
 
