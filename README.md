@@ -1,10 +1,9 @@
 # Predicción de demanda eléctrica y generación renovable
 
---------------------------------------------------------------------------------------------------------
-## Descripción
 
+## Descripción
 El objetivo del proyecto es desarrollar una aplicación para la predicción de la demanda eléctrica utilizando datos históricos proporcionados por REE. El sistema integra las distintas etapas de un proceso de análisis predictivo, incluyendo la importación y preparación de datos, la separación en conjuntos de entrenamiento y prueba, el entrenamiento de modelos de series temporales y la evaluación de su precisión mediante métricas estándar. De este modo, la aplicación permite estimar la evolución futura de la demanda eléctrica y comparar el rendimiento de distintos modelos predictivos. 
---------------------------------------------------------------------------------------------------------
+
 ## Funcionalidades
 ### Importación de datos
 •	Carga de archivos CSV.
@@ -30,9 +29,8 @@ Se han implementado los modelos SMA(Simple Moving Average) y ARIMA(AutoRegressiv
 ### Evaluación
 Se emplean las métricas MAE(Mean Absolute Error), RMSE(Root Mean Squared Error) y MAPE(Mean Absolute Percentage Error) para evaluar los modelos a partir del conjunto de prueba.
 El sistema mostrará de manera automática los resultados obtenidos para cada modelo, comparándolos con el fin de seleccionar cuál ofrece un menor error de predicción.
---------------------------------------------------------------------------------------------------------
-## Estructura
 
+## Estructura
 TaigaP4/
 │
 ├── .github/
@@ -68,9 +66,8 @@ TaigaP4/
 ├── .gitignore
 ├── README.md
 └── requirements.txt
---------------------------------------------------------------------------------------------------------
-## Tecnologías
 
+## Tecnologías
 •	Python
 •	Git
 •	Github
@@ -79,9 +76,8 @@ TaigaP4/
 •	Statsmodels
 •	Scikit-learn
 •	Visual Studio Code
---------------------------------------------------------------------------------------------------------
-## Requisitos
 
+## Requisitos
 Para poder ejecutar la aplicación será necesario disponer de:
 -	Python 3.10 o superior
 -	Pip instalado y configurado
@@ -91,9 +87,8 @@ Dependencias del proyecto:
 -	Numpy
 -	Statsmodels
 -	Scikit-learn
---------------------------------------------------------------------------------------------------------
-## Instalación y ejecución
 
+## Instalación y ejecución
 En primer lugar será necesario clonar el repositorio: 
 git clone https://github.com/samugo2005/TaigaP4
 Posteriormente se accederá a dicho repositorio ejecutando:
@@ -103,9 +98,8 @@ pip install -r requirements.txt
 A continuación, para poder acceder al directorio fuente, será necesario trasladarse a la carpeta src, dentro de la cual se podrá ejecutar el programa contenido en main.py:
 cd src
 python main.py
---------------------------------------------------------------------------------------------------------
-## Funcionamiento de la aplicación
 
+## Funcionamiento de la aplicación
 La aplicación sigue un flujo secuencial que permite cargar datos históricos de demanda eléctrica, prepararlos para su análisis, entrenar modelos predictivos y evaluar su rendimiento.
 Tras realizar los pasos detallados anteriormente, el sistema cargará el archivo CSV. De no existir o presentar errores, el programa devolverá una salida que informa del problema y cancelará la aplicación. No obstante, si el CSV es adecuado, se leerán los encabezados, convertirán los datos y mostrarán previsualizaciones de las primeras filas, además de información del dataset. 
 Una vez cargados los datos, se procederá al análisis del dataset, a fin de detectar valores inexistentes (celdas vacías o NaN) y numerarlos, mostrando esta información en la terminal y pasando a la fase de preprocesado de datos. 
@@ -126,13 +120,13 @@ Podríamos concluir, por tanto, que el flujo de uso del programa sería el sigui
 7º) Generar predicciones.
 8º) Evaluar los modelos mediante MAE, RMSE y MAPE.
 9º) Comparar los resultados obtenidos.
---------------------------------------------------------------------------------------------------------
+
 ## Modelos implementados
 ### SMA (Simple Moving Average)
 Se trata de un modelo basado en la media móvil simple de una ventana temporal configurable. Se caracteriza por su sencilla implementación, bajo coste computacional y fácil interpretación; pero cuenta también con desventajas, como la falta de estacionalidad y la dificultad de modelar tendencias complejas. 
 ### ARIMA (AutoRegressive Integrated Moving Average)
 Es un modelo estadístico ampliamente utilizado para el análisis y predicción de series temporales.  Su especificación en series temporales permite el modelado de las mismas a un alto nivel de precisión, pero conlleva a una mayor complejidad computacional, requiriendo un mayor ajuste de parámetros.
---------------------------------------------------------------------------------------------------------
+
 ## Métricas
 ### MAE(Mean Absolute Error) 
 MAE=\frac{1}{n}\sum |y_i-\hat y_i| t.q. y_i=valor real
@@ -148,7 +142,7 @@ MAPE = (100/n) · Σ |(yi - ŷi)/yi| t.q. y_i=valor real
        ŷi=valor predicho
        n =número de observaciones
 Indica el error medio como un porcentaje respecto al valor real.
---------------------------------------------------------------------------------------------------------
+
 ## Conclusión
 
 Se ha desarrollado una aplicación para la predicción de la demanda eléctrica a partir de datos históricos. El sistema permite importar y preprocesar datos, generar predicciones mediante los modelos SMA y ARIMA y evaluar su precisión utilizando las métricas MAE, RMSE y MAPE. Además, la comparación de resultados permite identificar el modelo que ofrece un mejor rendimiento para los datos analizados.
