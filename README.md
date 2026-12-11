@@ -31,6 +31,7 @@ Se emplean las métricas MAE(Mean Absolute Error), RMSE(Root Mean Squared Error)
 El sistema mostrará de manera automática los resultados obtenidos para cada modelo, comparándolos con el fin de seleccionar cuál ofrece un menor error de predicción.
 
 ## Estructura
+```text
 TaigaP4/
 │
 ├── .github/
@@ -66,6 +67,7 @@ TaigaP4/
 ├── .gitignore
 ├── README.md
 └── requirements.txt
+```
 
 ## Tecnologías
 •	Python
