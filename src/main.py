@@ -147,15 +147,6 @@ def main():
             "\nModelos entrenados correctamente."
         )
 
-    print(
-            "\nPrimeras predicciones ARIMA:"
-        )
-
-        print(pred_arima[:5])
-
-        print(
-            "\nModelos entrenados correctamente."
-        )
 
         # =================== EVALUACIÓN SMA ===================
 
