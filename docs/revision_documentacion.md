@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Comprobar que toda la documentación generada durante el proyecto refleja correctamente las funcionalidades implementadas y detectar posibles inconsistencias, errores o información desactualizada.
+Revisar la documentación del proyecto para detectar información incompleta, desactualizada o incorrecta y comprobar que se corresponde con las funcionalidades desarrolladas. 
 
 ---
 
@@ -11,11 +11,11 @@ Comprobar que toda la documentación generada durante el proyecto refleja correc
 Se revisaron los siguientes documentos:
 
 - README.md
-- Historias de usuario
-- Criterios de aceptación
-- Diseño de la arquitectura
-- Diagramas realizados durante el proyecto
-- Documentación técnica de módulos
+- Historias de usuario y criterios de aceptación.
+- Documentación de la arquitectura del sistema.
+- Diagramas elaborados durante el desarrollo, cuando corresponda.
+- Documentación técnica de módulos.
+- Documentación de investigación de modelos y métricas.
 
 ---
 
@@ -23,37 +23,13 @@ Se revisaron los siguientes documentos:
 
 ### README
 
-#### Situación inicial
-
-La documentación no incluía:
-
-- Instrucciones de instalación.
-- Instrucciones de ejecución.
-- Dependencias utilizadas.
-- Estructura actual del proyecto.
-
-#### Corrección realizada
-
-Se añadieron:
-
-- Tecnologías empleadas.
-- Dependencias necesarias.
-- Procedimiento de instalación.
-- Procedimiento de ejecución.
-- Estructura completa del proyecto.
-
----
+Inicialmente, el README no incluía información suficiente sobre la instalación, ejecución y dependencias del proyecto.
+Para solucionarlo, se completaron las instrucciones de instalación y ejecución, se incorporaron las tecnologías utilizadas y se actualizó la estructura de los directorios.
 
 ### Arquitectura
 
-#### Situación inicial
-
-No aparecían los nuevos módulos implementados durante el desarrollo.
-
-#### Corrección realizada
-
-Se actualizó la estructura para incluir:
-
+La estructura documentada inicialmente no recogía todos los módulos incorporados durante el desarrollo. 
+Se actualizó para incluir los siguientes archivos en src:
 - data/importer.py
 - data/preprocessor.py
 - data/splitter.py
@@ -61,59 +37,45 @@ Se actualizó la estructura para incluir:
 - models/arima_model.py
 - metrics/evaluation.py
 
+También se documentó la función de cada módulo dentro del sistema.
+
 ---
 
 ### Modelos predictivos
 
-#### Situación inicial
+La documentación inicial no describía los modelos predictivos implementados.
 
-No existía documentación específica sobre los modelos implementados.
-
-#### Corrección realizada
-
-Se añadieron descripciones de:
-
-- SMA (Simple Moving Average)
-- ARIMA
-
-incluyendo ventajas, limitaciones y justificación de uso.
+Se incorporó información sobre los modelos SMA y ARIMA, explicando su funcionamiento, ventajas, limitaciones y motivos de su elección.
 
 ---
 
 ### Métricas
 
-#### Situación inicial
+Las métricas utilizadas para evaluar las predicciones no estaban suficientemente documentadas.
 
-Las métricas utilizadas no estaban documentadas.
-
-#### Corrección realizada
-
-Se añadieron explicaciones de:
-
-- MAE
-- RMSE
-- MAPE
+Se añadieron explicaciones de MAE, RMSE y MAPE, indicando qué mide cada una y cómo se utilizan para comparar el rendimiento de los modelos.
 
 ---
 
-## Verificación de correspondencia con el software
+## Correspondencia entre documentación y código
 
+Se revisó la relación entre las funcionalidades descritas y los módulos desarrollados. 
 | Funcionalidad | Implementación |
 |--------------|---------------|
-| Importación CSV | importer.py |
-| Preprocesado | preprocessor.py |
-| Separación temporal | splitter.py |
-| Modelo SMA | sma_model.py |
-| Modelo ARIMA | arima_model.py |
-| Evaluación | evaluation.py |
+| Importación de archivos CSV | data/importer.py |
+| Preprocesado de datos | data/preprocessor.py |
+| Separación temporal | data/splitter.py |
+| Predicción mediante SMA | models/sma_model.py |
+| Entrenamiento y predicción mediante  ARIMA | models/arima_model.py |
+| Evaluación de los modelos | metrics/evaluation.py |
+| Coordinación del sistema | main.py |
 
-Dentro de las carpetas models, metrics y data, se añadió __init__ para garantizar el correcto funcionamiento de los archivos que se encuentran en ellas. 
-Se verificó que no existen funcionalidades descritas en la documentación que no estén implementadas.
-Se comprobó que todas las funcionalidades descritas en la documentación se encuentran implementadas en el código fuente.
+Además se incorporaron archivos __init__.py en los directorios data, models y metricas para identificarlos explícitamente como paquetes Python y facilitar la organización del proyecto.
+La revisión permitió comprobar que las funcionalidades documentadas tienen correspondencia en los módulos desarrollados.
 
 ---
 
 ## Conclusión
 
-Tras la revisión realizada, la documentación del proyecto refleja correctamente la implementación final del sistema y no se han detectado incoherencias entre los documentos y el software desarrollado.
+La revisión permitió completar los apartados que faltaban y actualizar la documentación para ajustarla al estado actual del proyecto. Con estas modificaciones, la información resulta más clara y facilita la comprensión de la estructura y funcionamiento del sistema.
 
