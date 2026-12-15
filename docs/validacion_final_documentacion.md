@@ -36,6 +36,7 @@ Tras realizar las comprobaciones anteriores, se registrarán las incidencias det
 | Ejemplos de código | Correcto |
 | Instalación y ejecución | Pendiente de verificar |
 | Visualización en GitHub | Correcto |
+
 Cuando ya no se detecten errores que impidan la comprensión, instalación y utilización del sistema, la documentación se considerará lista para su publicación.
 
 ---
