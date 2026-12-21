@@ -194,7 +194,7 @@ def main():
     #=========================Manejo de Excepciones======================================
 
     except (FileNotFoundError, ValueError) as error:
-        print(f"\nError durante la importación: {error}")
+        print(f"\nError durante la ejecución: {error}")
 
 
 
