@@ -1,0 +1,111 @@
+name: CI - Tests con pytest
+
+# Cuándo se ejecuta el workflow:
+#  - en cada push a main o develop
+#  - en cada pull request contra main (y en cada nuevo commit de ese PR)
+#  - a mano desde la pestaña Actions (workflow_dispatch)
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  # 1) Construcción: instala dependencias y comprueba que todo el código compila
+  #    e importa. Si falla aquí no tiene sentido lanzar las pruebas.
+  build:
+    name: Construcción
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip" # Guarda en caché las dependencias para acelerar el pipeline
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compilar el código fuente
+        run: python -m compileall -q src
+
+      - name: Comprobar que la aplicación importa sin errores
+        working-directory: src
+        run: python -c "import main; print('Importación de main.py correcta')"
+
+  # 2) Pruebas unitarias: se repiten en dos versiones de Python porque el
+  #    README indica que la aplicación funciona con Python 3.10 o superior.
+  unit-tests:
+    name: Tests unitarios (Python ${{ matrix.python-version }})
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: [ "3.10", "3.12" ]
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-cov
+
+      - name: Ejecutar pruebas unitarias con pytest
+        run: >
+          pytest -v -m "not integration"
+          --cov=src --cov-report=term-missing
+          --junitxml=resultados-unitarios-${{ matrix.python-version }}.xml
+
+      - name: Guardar el informe de resultados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-unitarios-${{ matrix.python-version }}
+          path: resultados-unitarios-${{ matrix.python-version }}.xml
+
+  # 3) Pruebas de integración: ejecutan la aplicación completa (CSV -> métricas).
+  #    Corren en paralelo con las unitarias, en otra máquina virtual.
+  integration-tests:
+    name: Tests de integración
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Ejecutar pruebas de integración con pytest
+        run: pytest -v -m "integration" --junitxml=resultados-integracion.xml
+
+      - name: Guardar el informe de resultados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-integracion
+          path: resultados-integracion.xml
