@@ -26,10 +26,11 @@ Este informe recoge la ejecución del [plan de pruebas](plan_de_pruebas.md) de l
 Se ejecutó `pytest -v` sobre el código original de `main`:
 
 ```text
-FAILED tests/test_preprocessor.py::TestFillMissingValues::test_media_de_los_registros_anteriores
-FAILED tests/test_preprocessor.py::TestFillMissingValues::test_mediana_de_los_registros_anteriores
-FAILED tests/test_preprocessor.py::TestFillMissingValues::test_ventana_usa_los_n_registros_anteriores
-FAILED tests/test_preprocessor.py::TestFillMissingValues::test_ventana_de_un_registro
+FAILED tests/test_preprocessor.py::TestFillMissingValues::test_rellena_con_media - assert np.float64(20.0) == 15.0
+FAILED tests/test_preprocessor.py::TestFillMissingValues::test_rellena_con_mediana - assert np.float64(55.0) == 20.0
+FAILED tests/test_preprocessor.py::TestFillMissingValues::test_ventana_usa_los_n_registros_anteriores - assert np.float64(30.0) == 25.0
+FAILED tests/test_preprocessor.py::TestFillMissingValues::test_ventana_de_un_registro - ValueError: No se han podido rellenar todos los valores inexistentes. ...
+================= 4 failed, 71 passed, 18 deselected in 3.40s ==================
 ```
 
 El mismo resultado se obtuvo en GitHub Actions al abrir el pull request #1. Ejecución #1: job *Tests unitarios* en rojo en Python 3.10 y 3.12 con `4 failed, 71 passed, 18 deselected`; *Construcción* y *Tests de integración* en verde.
@@ -140,6 +141,10 @@ Con un horizonte de 24 horas el error crece: SMA 11,5–20,5 % y ARIMA 11,6–24
 | 3 | Pruebas del mensaje de error de main.py | ✘ | Las nuevas pruebas detectan el fallo 2 (3 pruebas de integración en rojo) |
 | 4 | Corregir el mensaje de error genérico de main.py | ✔ | Todas las pruebas en verde |
 | 5 | CI: lanzar solo con cambios en src/ y tests/ y actualizar las acciones a v7 | ✔ | Sin avisos de Node.js 20 obsoleto |
+| 6 | Añadir el plan de pruebas y el informe de resultados | ✔ | Commit de documentación |
+| 7 | Actualizar el README con las pruebas y la integración continua | ✔ | Commit de documentación |
+
+Las ejecuciones #6 en adelante corresponden a commits que solo cambian documentación. Aun así se lanzan porque, en un pull request, el filtro `paths` se evalúa sobre todos los cambios del PR, que incluyen `src/` y `tests/`. En un push directo a `main` o `develop`, un cambio solo de documentación no lanza el workflow.
 
 Enlace a las ejecuciones: <https://github.com/samugo2005/TaigaP4/actions/workflows/ci.yml>
 
