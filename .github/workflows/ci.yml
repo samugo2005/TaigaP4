@@ -1,14 +1,28 @@
 name: CI - Tests con pytest
 
-# Cuándo se ejecuta el workflow:
-#  - en cada push a main o develop
-#  - en cada pull request contra main (y en cada nuevo commit de ese PR)
+# Cuándo se ejecuta el workflow (criterio de aceptación de la historia #11 de Taiga):
+#  - en cada push a main o develop que modifique el código fuente (src/),
+#    las pruebas (tests/), las dependencias o la propia configuración de CI
+#  - en cada pull request contra main con cambios en esas mismas rutas
 #  - a mano desde la pestaña Actions (workflow_dispatch)
+# Un cambio que solo afecte a la documentación (README, docs/) no lanza el pipeline.
 on:
   push:
     branches: [ main, develop ]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "requirements.txt"
+      - "pyproject.toml"
+      - ".github/workflows/ci.yml"
   pull_request:
     branches: [ main ]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "requirements.txt"
+      - "pyproject.toml"
+      - ".github/workflows/ci.yml"
   workflow_dispatch:
 
 jobs:
@@ -19,10 +33,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip" # Guarda en caché las dependencias para acelerar el pipeline
@@ -51,10 +65,10 @@ jobs:
         python-version: [ "3.10", "3.12" ]
     steps:
       - name: Descargar el código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: "pip"
@@ -73,7 +87,7 @@ jobs:
 
       - name: Guardar el informe de resultados
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: resultados-unitarios-${{ matrix.python-version }}
           path: resultados-unitarios-${{ matrix.python-version }}.xml
@@ -86,10 +100,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
@@ -105,7 +119,7 @@ jobs:
 
       - name: Guardar el informe de resultados
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: resultados-integracion
           path: resultados-integracion.xml
