@@ -1,0 +1,16 @@
+# Configuración de Pytest para el proyecto TaigaP4.
+# No define un paquete instalable: solo centraliza la configuración de las pruebas.
+
+[tool.pytest.ini_options]
+# Carpeta donde Pytest busca las pruebas (Test Discovery).
+testpaths = ["tests"]
+
+# La aplicación se ejecuta desde src/ (cd src && python main.py) y sus imports
+# son del tipo "from data.importer import ...". Añadimos src/ al sys.path para
+# que los tests puedan importar los módulos exactamente igual que main.py.
+pythonpath = ["src"]
+
+# Marcadores propios. Registrarlos evita los avisos "PytestUnknownMarkWarning".
+markers = [
+    "integration: pruebas que ejecutan el flujo completo (CSV en disco -> preprocesado -> modelos -> métricas)",
+]

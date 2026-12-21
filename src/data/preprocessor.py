@@ -53,14 +53,18 @@ def fill_missing_values(df, method, window_size):
 
     cleaned_df = df.copy()
 
+    # Desplazamos la serie una posición para que la ventana de cada fila
+    # contenga los window_size registros ANTERIORES y no la propia fila vacía.
+    previous_values = cleaned_df["Real"].shift(1)
+
     if method == "media":
-        rolling_values = cleaned_df["Real"].rolling(
+        rolling_values = previous_values.rolling(
             window=window_size,
             min_periods=1
         ).mean()
 
     else:
-        rolling_values = cleaned_df["Real"].rolling(
+        rolling_values = previous_values.rolling(
             window=window_size,
             min_periods=1
         ).median()
