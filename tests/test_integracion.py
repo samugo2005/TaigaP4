@@ -96,12 +96,27 @@ class TestMain:
         main.main()
         salida = capsys.readouterr().out
 
-        assert "Error durante la importación" in salida
+        assert "Error durante la ejecución: No se encuentra el archivo" in salida
 
     def test_datos_insuficientes_muestra_error(self, csv_demanda, monkeypatch, capsys):
+        """
+        Prueba manual CP-11: antes el mensaje decía "Error durante la importación"
+        aunque el error se producía en la separación train/test.
+        """
         _simular_teclado(monkeypatch, [str(csv_demanda), "4", "0", "s", "n", "500", "100"])
 
         main.main()
         salida = capsys.readouterr().out
 
-        assert "No hay suficientes datos" in salida
+        assert "Error durante la ejecución: No hay suficientes datos" in salida
+        assert "Error durante la importación" not in salida
+
+    def test_tamano_no_numerico_muestra_error(self, csv_demanda, monkeypatch, capsys):
+        """Prueba manual CP-12: el usuario escribe texto en lugar de un número de filas."""
+        _simular_teclado(monkeypatch, [str(csv_demanda), "4", "0", "s", "n", "abc"])
+
+        main.main()
+        salida = capsys.readouterr().out
+
+        assert "Error durante la ejecución" in salida
+        assert "Error durante la importación" not in salida
